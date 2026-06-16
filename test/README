@@ -1,0 +1,28 @@
+# Smart IoT System: High-Temperature Monitoring
+
+**Author:** Samuel Isaac Martínez Leyva  
+**Course:** Embedded Systems  
+
+## Overview
+This repository contains the source code, schematics, and documentation for a full-stack IoT architecture designed for high-temperature monitoring. The system integrates a constrained microcontroller (ESP32) reading a MAX6675 thermocouple via SPI, a local network broker (Mosquitto on a Raspberry Pi 4B), and a browser-based visualization dashboard powered by Python Flask. 
+
+## Repository Structure
+* `/firmware`: Contains the C++ source code for the ESP32.
+* `/flask_app`: Contains the Python backend (`app.py`), the HTML templates, and the `requirements.txt` file.
+* `/schematic`: Contains the CAD files and PDF exports of the circuit design.
+* `README.md`: System setup and execution instructions.
+
+## Hardware Requirements
+* **Microcontrollers:** Raspberry Pi 4B, ESP32 DevKit v1
+* **Sensors & Actuators:** MAX6675 K-Type Thermocouple Amplifier, 5V Relay Module
+* **Other:** 5V USB power supplies, breadboard, jumper wires.
+
+## Setup Instructions
+
+### 1. MQTT Broker Setup (Raspberry Pi)
+The system relies on Mosquitto to route messages on the local network.
+1. Access your Raspberry Pi terminal.
+2. Install the Mosquitto broker:
+```bash
+   sudo apt update
+   sudo apt install mosquitto mosquitto-clients
