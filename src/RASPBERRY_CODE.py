@@ -3,32 +3,27 @@ import paho.mqtt.client as mqtt
 
 app = Flask(__name__)
 
-# Memoria temporal para los últimos 50 datos
 datos_y = []
 datos_x = []
 
-# Función que procesa los datos entrantes de la ESP32
 def on_message(client, userdata, msg):
     try:
         temp = float(msg.payload.decode('utf-8'))
         datos_y.append(temp)
         datos_x.append(len(datos_y))
         
-        # Mantener el arreglo limpio para no saturar la RAM
         if len(datos_y) > 50:
             datos_y.pop(0)
             datos_x.pop(0)
     except:
         pass
 
-# Cliente MQTT versión 2
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_message = on_message
-client.connect("IP_DE_TU_WINDOWS", 1883, 60) # ¡Recuerda poner tu IP real aquí!
+client.connect("IP_DE_TU_WINDOWS", 1883, 60) 
 client.subscribe("estacion/temperatura")
 client.loop_start()
 
-# Plantilla HTML con diseño moderno
 PAGINA_HTML = """
 <!DOCTYPE html>
 <html lang="es">
@@ -152,8 +147,8 @@ PAGINA_HTML = """
         
         // Crear un degradado de color para la gráfica
         let gradient = ctx.createLinearGradient(0, 0, 0, 400);
-        gradient.addColorStop(0, 'rgba(255, 75, 43, 0.5)'); // Naranja rojizo arriba
-        gradient.addColorStop(1, 'rgba(255, 75, 43, 0.0)'); // Transparente abajo
+        gradient.addColorStop(0, 'rgba(255, 75, 43, 0.5)'); 
+        gradient.addColorStop(1, 'rgba(255, 75, 43, 0.0)'); 
 
         const chart = new Chart(ctx, {
             type: 'line',
@@ -170,8 +165,8 @@ PAGINA_HTML = """
                     pointRadius: 3,
                     pointHoverRadius: 6,
                     data: [], 
-                    fill: true, // Habilita el degradado abajo de la línea
-                    tension: 0.4 // Hace las curvas más suaves
+                    fill: true, 
+                    tension: 0.4 
                 }] 
             },
             options: { 
@@ -207,7 +202,6 @@ PAGINA_HTML = """
                     chart.data.datasets[0].data = data.y;
                     chart.update();
 
-                    // Actualizar el número gigante de la temperatura actual
                     if (data.y.length > 0) {
                         let ultimaTemp = data.y[data.y.length - 1];
                         document.getElementById('valor-actual').innerText = ultimaTemp.toFixed(1);
@@ -219,7 +213,6 @@ PAGINA_HTML = """
 </html>
 """
 
-# Rutas del servidor Flask
 @app.route('/')
 def index():
     return render_template_string(PAGINA_HTML)
